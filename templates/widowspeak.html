@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hairline Calculator</title>
+{% include "style.html" %}
+</head>
+<body>
+
+<h1>Genetics</h1>
+
+{% include "navbar.html" %}
+
+<hr>
+
+<h2>Hairline Trait (W = Widow's Peak, w = Straight Hairline)</h2>
+
+<form method="POST">
+
+    <h3>Parent 1</h3>
+    Genotype:
+    <select name="parent1">
+        <option value="WW" {% if parent1 == "WW" %}selected{% endif %}>WW</option>
+        <option value="Ww" {% if parent1 == "Ww" %}selected{% endif %}>Ww</option>
+        <option value="ww" {% if parent1 == "ww" %}selected{% endif %}>ww</option>
+    </select>
+
+    <h3>Parent 2</h3>
+    Genotype:
+    <select name="parent2">
+        <option value="WW" {% if parent2 == "WW" %}selected{% endif %}>WW</option>
+        <option value="Ww" {% if parent2 == "Ww" %}selected{% endif %}>Ww</option>
+        <option value="ww" {% if parent2 == "ww" %}selected{% endif %}>ww</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Calculate</button>
+
+</form>
+
+{% if probabilities %}
+    <h3>Child Phenotype Probabilities:</h3>
+    <ul>
+    {% for phenotype, probability in probabilities.items() %}
+        <li>{{ phenotype }} : {{ (probability * 100) | round(2) }}%</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Genetics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .navbar {background-color: #333; overflow: hidden;}
+        .navbar a {float: left; color: white; padding: 14px 16px; text-decoration: none;}
+        .dropdown {float: left; overflow: hidden;}
+        .dropdown .dropbtn {font-size: 16px; border: none; color: white; padding: 14px 16px; background-color: inherit; cursor: pointer;}
+        .dropdown-content {display: none; position: absolute; background-color: #f9f9f9; min-width: 160px;}
+        .dropdown-content a {color: black; padding: 12px 16px; display: block; text-decoration: none;}
+        .dropdown:hover .dropdown-content {display: block;}
+        .navbar a:hover, .dropdown:hover .dropbtn {background-color: #555; color: white;}
+        body { font-family: Georgia, sans-serif; text-align: center; margin: 20px; background-color: pink;}
+        h1, h2 { margin-bottom: 10px; }
+        .world-container { width: 500px; margin: 0 auto; }
+        .charts { display: flex; justify-content: center; gap: 80px; margin-top: 40px; }
+        .chart-box { width: 420px; }
+        canvas { width: 400px !important; height: 400px !important; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+        button { padding: 8px 12px; cursor: pointer; }
+        hr { margin: 40px 0; }
+    </style>
+</head>
+
+<body>
+
+<h1>Genetics</h1>
+
+{% include "navbar.html" %}
+
+<hr>
+
+<!-- Blood Type Calculator -->
+<h2 id="bloodType">Blood Type & Distribution</h2>
+
+<form method="POST" action="/blood">
+    <h3>Parent 1</h3>
+    ABO Genotype:
+    <select name="p1_abo" required>
+        <option value="AA" {% if p1_abo == "AA" %}selected{% endif %}>AA</option>
+        <option value="AO" {% if p1_abo == "AO" %}selected{% endif %}>AO</option>
+        <option value="BB" {% if p1_abo == "BB" %}selected{% endif %}>BB</option>
+        <option value="BO" {% if p1_abo == "BO" %}selected{% endif %}>BO</option>
+        <option value="AB" {% if p1_abo == "AB" %}selected{% endif %}>AB</option>
+        <option value="OO" {% if p1_abo == "OO" %}selected{% endif %}>OO</option>
+    </select>
+
+    Rh Genotype:
+    <select name="p1_rh" required>
+        <option value="RR" {% if p1_rh == "RR" %}selected{% endif %}>RR</option>
+        <option value="Rr" {% if p1_rh == "Rr" %}selected{% endif %}>Rr</option>
+        <option value="rr" {% if p1_rh == "rr" %}selected{% endif %}>rr</option>
+    </select>
+
+    <h3>Parent 2</h3>
+    ABO Genotype:
+    <select name="p2_abo" required>
+        <option value="AA" {% if p2_abo == "AA" %}selected{% endif %}>AA</option>
+        <option value="AO" {% if p2_abo == "AO" %}selected{% endif %}>AO</option>
+        <option value="BB" {% if p2_abo == "BB" %}selected{% endif %}>BB</option>
+        <option value="BO" {% if p2_abo == "BO" %}selected{% endif %}>BO</option>
+        <option value="AB" {% if p2_abo == "AB" %}selected{% endif %}>AB</option>
+        <option value="OO" {% if p2_abo == "OO" %}selected{% endif %}>OO</option>
+    </select>
+    Rh Genotype:
+    <select name="p2_rh" required>
+        <option value="RR" {% if p2_rh == "RR" %}selected{% endif %}>RR</option>
+        <option value="Rr" {% if p2_rh == "Rr" %}selected{% endif %}>Rr</option>
+        <option value="rr" {% if p2_rh == "rr" %}selected{% endif %}>rr</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Calculate</button>
+</form>
+
+{% if probabilities %}
+    <h3>Child Blood Type Probabilities:</h3>
+    <ul>
+    {% for blood_type, probability in probabilities.items() %}
+        <li>{{ blood_type }} : {{ (probability * 100) | round(2) }}%</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+<hr>
+
+<!-- Blood Distribution Charts -->
+<h2 id="bloodDistribution">World Blood Type Distribution</h2>
+
+<div class="world-container">
+    <h3 id="worldPopulation"></h3>
+    <canvas id="worldChart"></canvas>
+</div>
+
+<hr>
+
+<h3>Compare Two Countries</h3>
+<input list="countryList" id="country1Input" placeholder="Enter first country">
+<button onclick="loadCountry(1)">Search</button>
+
+<input list="countryList" id="country2Input" placeholder="Enter second country">
+<button onclick="loadCountry(2)">Search</button>
+
+<datalist id="countryList"></datalist>
+
+<div class="charts">
+    <div class="chart-box">
+        <h3 id="pop1"></h3>
+        <canvas id="chart1"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3 id="pop2"></h3>
+        <canvas id="chart2"></canvas>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

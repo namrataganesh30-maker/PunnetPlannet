@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tongue Calculator</title>
+{% include "style.html" %}
+</head>
+<body>
+
+<h1>Genetics</h1>
+
+{% include "navbar.html" %}
+
+<hr>
+
+<h2>Tongue Trait (T = Can Roll Tongue, t = Can't Roll Tongue)</h2>
+
+<form method="POST">
+
+    <h3>Parent 1</h3>
+    Genotype:
+    <select name="parent1">
+        <option value="TT" {% if parent1 == "TT" %}selected{% endif %}>TT</option>
+        <option value="Tt" {% if parent1 == "Tt" %}selected{% endif %}>Tt</option>
+        <option value="tt" {% if parent1 == "tt" %}selected{% endif %}>tt</option>
+    </select>
+
+    <h3>Parent 2</h3>
+    Genotype:
+    <select name="parent2">
+        <option value="TT" {% if parent2 == "TT" %}selected{% endif %}>TT</option>
+        <option value="Tt" {% if parent2 == "Tt" %}selected{% endif %}>Tt</option>
+        <option value="tt" {% if parent2 == "tt" %}selected{% endif %}>tt</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Calculate</button>
+
+</form>
+
+{% if probabilities %}
+    <h3>Child Phenotype Probabilities:</h3>
+    <ul>
+    {% for phenotype, probability in probabilities.items() %}
+        <li>{{ phenotype }} : {{ (probability * 100) | round(2) }}%</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>

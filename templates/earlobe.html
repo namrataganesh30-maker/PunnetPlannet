@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Earlobe Calculator</title>
+{% include "style.html" %}
+</head>
+<body>
+
+<h1>Genetics</h1>
+
+{% include "navbar.html" %}
+
+<hr>
+
+<h2>Earlobe Trait (E = Free, e = Attached)</h2>
+
+<form method="POST">
+
+    <h3>Parent 1</h3>
+    Genotype:
+    <select name="parent1">
+        <option value="EE" {% if parent1 == "EE" %}selected{% endif %}>EE</option>
+        <option value="Ee" {% if parent1 == "Ee" %}selected{% endif %}>Ee</option>
+        <option value="ee" {% if parent1 == "ee" %}selected{% endif %}>ee</option>
+    </select>
+
+    <h3>Parent 2</h3>
+    Genotype:
+    <select name="parent2">
+        <option value="EE" {% if parent2 == "EE" %}selected{% endif %}>EE</option>
+        <option value="Ee" {% if parent2 == "Ee" %}selected{% endif %}>Ee</option>
+        <option value="ee" {% if parent2 == "ee" %}selected{% endif %}>ee</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Calculate</button>
+
+</form>
+
+{% if probabilities %}
+    <h3>Child Phenotype Probabilities:</h3>
+    <ul>
+    {% for phenotype, probability in probabilities.items() %}
+        <li>{{ phenotype }} : {{ (probability * 100) | round(2) }}%</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>
